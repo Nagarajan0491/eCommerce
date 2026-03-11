@@ -1,0 +1,8 @@
+{
+  "/api/chat": {
+    "target": "http://localhost:5112",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}

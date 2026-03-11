@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>eCommerce App</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <!-- Standalone Chatbot Widget -->
+  <script src="assets/chatbot-widget.min.js"></script>
+</head>
+<body>
+  <app-root></app-root>
+  <script src="https://js.stripe.com/v3/"></script>
+  <script>
+    // Initialize new standalone chatbot widget after page loads
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        // Register custom element if not already registered
+        if (!customElements.get('chatbot-widget')) {
+          customElements.define('chatbot-widget', ChatbotWidget);
+        }
+        
+        // Check if user is logged in (check for auth token in localStorage)
+        var token = localStorage.getItem('token');
+        var isLoggedIn = !!token;
+        var userId = localStorage.getItem('userId') || '';
+        
+        // Create and configure chatbot instance
+        var chatbot = document.createElement('chatbot-widget');
+        chatbot.setAttribute('api-url', 'http://localhost:5112');
+        chatbot.setAttribute('title', 'eCommerce Assistant');
+        chatbot.setAttribute('floating', 'true');
+        chatbot.setAttribute('enable-voice', 'true');
+        chatbot.setAttribute('host-app-id', 'ecommerce-app');
+        chatbot.setAttribute('enable-history', isLoggedIn ? 'true' : 'false');
+        if (userId) {
+          chatbot.setAttribute('user-id', userId);
+        }
+        document.body.appendChild(chatbot);
+      }, 500);
+    });
+  </script>
+</body>
+</html>
